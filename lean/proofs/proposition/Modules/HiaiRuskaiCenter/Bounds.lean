@@ -202,7 +202,14 @@ private theorem extreme_input_norm {s : ℝ} (hs : 0 ≤ s) {w y : HiaiRuskaiBlo
 
 open MeasureTheory
 
-theorem center_optimal : wishpool_target_prop := by
+theorem center_optimal :
+  ∀ (α τ : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ],
+    0 ≤ α → τ ≠ 0 → α^2 + τ^2 ≤ 1 →
+    μ (Set.Icc (0 : ℝ) 1) = 1 →
+    ∀ (t : ℝ), t ≠ 0 → ∀ (w y : HiaiRuskaiBlochVector),
+      hiaiRuskaiBlochDot w w < 1 → y ≠ 0 →
+        hiaiRuskaiContractionRatio μ α τ w y ≤
+          hiaiRuskaiContractionRatio μ α τ 0 ![t, 0, 0] := by
   intro α τ μ _ hα _ hparam hmass t ht w y hw hy
   by_cases hαzero : α = 0
   · simp [hiaiRuskaiContractionRatio, hαzero]
